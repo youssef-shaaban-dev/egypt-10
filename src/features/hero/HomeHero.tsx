@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ROUTES } from "@/config/routes";
 import { SITE_CONFIG } from "@/config/site";
 import { HOME_CONTENT } from "@/data/home";
@@ -176,10 +176,10 @@ export function HomeHero() {
       {/* Bottom Floating Architectural Stats Strip (Clean on both Mobile & Desktop) */}
       <div className="relative z-10 pb-6 sm:pb-8">
         <Container>
-          <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 border-t border-gold/30 pt-5 sm:flex-row sm:pt-6">
-            <div className="grid w-full grid-cols-3 divide-x divide-gold/25 text-center sm:w-auto sm:flex-1 sm:text-left">
+          <div className="mx-auto max-w-3xl border-t border-gold/30 pt-5 sm:pt-6">
+            <div className="grid w-full grid-cols-3 divide-x divide-gold/25 text-center">
               {SITE_CONFIG.quickStats.map((stat) => (
-                <div key={stat.label} className="px-2 sm:px-6 sm:first:pl-0">
+                <div key={stat.label} className="px-2 sm:px-6">
                   <p className="font-serif text-xl font-light leading-none text-ivory sm:text-2xl lg:text-[1.7rem]">
                     {stat.value}{" "}
                     <span className="text-sm italic text-gold-soft sm:text-base">
@@ -192,14 +192,6 @@ export function HomeHero() {
                 </div>
               ))}
             </div>
-
-            <a
-              href="#editorial-overview"
-              aria-label="Scroll to overview"
-              className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/45 text-gold-soft transition-colors hover:border-gold hover:bg-gold hover:text-ivory sm:inline-flex"
-            >
-              <ChevronDown className="h-4 w-4" aria-hidden="true" />
-            </a>
           </div>
         </Container>
       </div>

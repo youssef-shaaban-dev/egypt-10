@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/config/site";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />
+          <ScrollToTopButton />
         </SmoothScrollProvider>
       </body>
     </html>
