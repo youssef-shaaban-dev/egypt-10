@@ -419,10 +419,10 @@ export function NileCruiseBand() {
             </div>
 
             {/* Interactive SVG Nile River Map */}
-            <div className="relative my-6 w-full max-w-[240px]">
+            <div className="relative my-4 w-full max-w-[220px] sm:my-6 sm:max-w-[240px]">
               <svg
                 viewBox="0 0 220 320"
-                className="mx-auto h-[260px] w-auto sm:h-[295px]"
+                className="mx-auto h-[215px] w-auto sm:h-[285px]"
                 role="img"
                 aria-label="Interactive Nile route map from Aswan to Luxor"
               >

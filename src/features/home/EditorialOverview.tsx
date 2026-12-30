@@ -109,26 +109,26 @@ export function EditorialOverview() {
               ))}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3.5">
-              <Button href={ROUTES.OUR_STORY} variant="gold" size="sm">
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
+              <Button href={ROUTES.OUR_STORY} variant="gold" size="sm" className="w-full sm:w-auto">
                 Read Our Story
               </Button>
-              <Button href={ROUTES.THE_EXPERIENCE} variant="outline" size="sm">
+              <Button href={ROUTES.THE_EXPERIENCE} variant="outline" size="sm" className="w-full sm:w-auto">
                 Discover The Experience →
               </Button>
             </div>
           </div>
 
-          {/* RIGHT: Layered Architectural Gallery Diptych with Subtle Parallax */}
-          <div className="relative lg:col-span-6 lg:pl-8">
+          {/* RIGHT: Layered Architectural Gallery Diptych (Overlapping on BOTH Mobile & Desktop) */}
+          <div className="relative pb-4 lg:col-span-6 lg:pb-0 lg:pl-8">
             {/* Primary Vertical Portrait Plate (Sphinx & Great Pyramid) */}
-            <figure className="relative ml-auto w-full max-w-[400px] border border-gold/30 bg-alabaster p-2 shadow-[0_24px_56px_-26px_rgba(6,20,42,0.22)]">
+            <figure className="relative ml-auto w-[88%] max-w-[400px] border border-gold/30 bg-alabaster p-2 shadow-[0_24px_56px_-26px_rgba(6,20,42,0.22)] sm:w-full">
               <div className="relative aspect-[4/4.6] w-full overflow-hidden bg-sand">
                 <Image
                   src={overview.images.primary.src}
                   alt={overview.images.primary.alt}
                   fill
-                  sizes="(min-width: 1024px) 38vw, 100vw"
+                  sizes="(min-width: 1024px) 38vw, 90vw"
                   className="object-cover object-center"
                 />
                 {/* Delicate architectural inner hairline */}
@@ -137,18 +137,18 @@ export function EditorialOverview() {
                   aria-hidden="true"
                 />
               </div>
-              <figcaption className="mt-2.5 flex items-center justify-between px-1 text-[11px] font-light text-muted">
-                <span>{overview.images.primary.caption}</span>
+              <figcaption className="mt-2.5 flex items-center justify-between gap-2 px-1 text-[11px] font-light text-muted">
+                <span className="truncate">{overview.images.primary.caption}</span>
                 <span className="shrink-0 text-[9px] font-medium uppercase tracking-[0.22em] text-gold-deep">
                   01 / Giza
                 </span>
               </figcaption>
             </figure>
 
-            {/* Floating Overlapping Secondary Plate (Karnak — Parallax on Desktop) */}
+            {/* Floating Overlapping Secondary Plate (Karnak — Parallax on Desktop, Elegant Overlap on Mobile) */}
             <figure
               ref={floatPlateRef}
-              className="relative z-10 mt-5 w-full border border-gold/40 bg-ivory p-2.5 shadow-[0_26px_54px_-22px_rgba(6,20,42,0.28)] sm:max-w-[340px] lg:absolute lg:bottom-8 lg:left-0 lg:mt-0 lg:w-[62%]"
+              className="relative z-10 -mt-14 w-[76%] max-w-[300px] border border-gold/40 bg-ivory p-2 shadow-[0_24px_50px_-20px_rgba(6,20,42,0.3)] sm:-mt-20 sm:max-w-[340px] lg:absolute lg:bottom-8 lg:left-0 lg:mt-0 lg:w-[62%]"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-sand">
                 <Image

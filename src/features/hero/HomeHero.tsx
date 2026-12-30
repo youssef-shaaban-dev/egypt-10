@@ -173,20 +173,20 @@ export function HomeHero() {
         </div>
       </Container>
 
-      {/* Bottom Floating Architectural Stats Strip (Clean on both Mobile & Desktop) */}
-      <div className="relative z-10 pb-6 sm:pb-8">
+      {/* Bottom Floating Architectural Stats Strip (Luxury Glass Frame on Mobile, Hairline on Desktop) */}
+      <div className="relative z-10 pb-5 sm:pb-8">
         <Container>
-          <div className="mx-auto max-w-3xl border-t border-gold/30 pt-5 sm:pt-6">
+          <div className="mx-auto max-w-3xl border border-gold/30 bg-[#121110]/55 px-2 py-4 backdrop-blur-xs sm:border-x-0 sm:border-b-0 sm:bg-transparent sm:px-0 sm:pt-6 sm:pb-0 sm:backdrop-blur-none">
             <div className="grid w-full grid-cols-3 divide-x divide-gold/25 text-center">
               {SITE_CONFIG.quickStats.map((stat) => (
-                <div key={stat.label} className="px-2 sm:px-6">
-                  <p className="font-serif text-xl font-light leading-none text-ivory sm:text-2xl lg:text-[1.7rem]">
+                <div key={stat.label} className="px-1.5 sm:px-6">
+                  <p className="font-serif text-lg font-light leading-none text-ivory sm:text-2xl lg:text-[1.7rem]">
                     {stat.value}{" "}
-                    <span className="text-sm italic text-gold-soft sm:text-base">
+                    <span className="text-xs italic text-gold-soft sm:text-base">
                       {stat.unit}
                     </span>
                   </p>
-                  <p className="mt-1.5 text-[9px] uppercase tracking-[0.14em] text-ivory/70 sm:text-[10px] sm:tracking-[0.2em]">
+                  <p className="mt-1.5 text-[8.5px] uppercase leading-tight tracking-[0.12em] text-ivory/75 sm:text-[10px] sm:tracking-[0.2em]">
                     {stat.label}
                   </p>
                 </div>

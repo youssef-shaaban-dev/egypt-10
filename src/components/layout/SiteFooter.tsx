@@ -28,13 +28,13 @@ export function SiteFooter() {
       <Container className="pt-12 pb-7 lg:pt-14 lg:pb-8">
         {/* Top 3-Column Architectural Grid */}
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* LEFT: Explore Navigation + Signature Route Stops */}
-          <div className="space-y-6 lg:col-span-4">
+          {/* LEFT (Desktop) / BOTTOM (Mobile): Explore Navigation + Signature Route Stops */}
+          <div className="order-3 space-y-6 lg:order-1 lg:col-span-4">
             <div>
               <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-gold-soft">
                 Explore
               </p>
-              <ul className="mt-3 space-y-1.5">
+              <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 lg:block lg:space-y-1.5">
                 {FOOTER_DISCOVER_LINKS.map((item) => (
                   <li key={item.href}>
                     <Link
@@ -71,7 +71,7 @@ export function SiteFooter() {
           </div>
 
           {/* CENTER: Bracketed Concierge Contact Card + Social Circles */}
-          <div className="flex flex-col items-center justify-center lg:col-span-4 lg:pt-1">
+          <div className="order-2 flex flex-col items-center justify-center lg:order-2 lg:col-span-4 lg:pt-1">
             <div className="relative w-full max-w-sm px-7 py-6 text-center">
               {/* Architectural Left Bracket */}
               <span
@@ -155,8 +155,8 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* RIGHT: Brand Logo + Editorial Statement + Cairo Office Address */}
-          <div className="flex flex-col items-start lg:col-span-4 lg:items-end lg:text-right">
+          {/* RIGHT (Desktop) / TOP (Mobile): Brand Logo + Editorial Statement + Cairo Office Address */}
+          <div className="order-1 flex flex-col items-center text-center lg:order-3 lg:col-span-4 lg:items-end lg:text-right">
             <Link
               href={ROUTES.HOME}
               className="inline-flex items-center focus-visible:outline-none"
@@ -193,8 +193,8 @@ export function SiteFooter() {
         </div>
 
         {/* Middle Trust Credentials & Journey Signature Row */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-y border-gold/20 py-4 lg:flex-row lg:items-center">
-          <div className="flex flex-wrap gap-2.5">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-y border-gold/20 py-4 text-center lg:flex-row lg:items-center lg:text-left">
+          <div className="flex flex-wrap justify-center gap-2 lg:justify-start lg:gap-2.5">
             {TRUST_BADGES.map((badge) => (
               <span
                 key={badge}
@@ -211,9 +211,9 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom Copyright & Legal Policy Links */}
-        <div className="mt-5 flex flex-col items-start justify-between gap-4 text-[11px] text-ivory/55 sm:flex-row sm:items-center">
+        <div className="mt-5 flex flex-col items-center justify-between gap-3 text-center text-[11px] text-ivory/55 sm:flex-row sm:text-left">
           <p>© 2026 {SITE_CONFIG.name}. All rights reserved.</p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 uppercase tracking-[0.18em]">
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 uppercase tracking-[0.16em] sm:justify-end">
             {FOOTER_POLICY_LINKS.map((item) => (
               <Link
                 key={item.href}

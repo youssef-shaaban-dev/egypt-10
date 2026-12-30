@@ -154,9 +154,9 @@ export function ExpandableItinerary({
         </div>
 
         {/* Region Filter & Expand/Collapse Controls */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-y border-gold/25 py-4 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-3.5 border-y border-gold/25 py-3.5 sm:mt-12 sm:flex-row sm:items-center sm:py-4">
           <div
-            className="flex flex-wrap gap-2"
+            className="flex w-full gap-1.5 overflow-x-auto pb-1 sm:w-auto sm:flex-wrap sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             role="tablist"
             aria-label="Filter itinerary by region"
           >
@@ -169,7 +169,7 @@ export function ExpandableItinerary({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setRegionFilter(region)}
-                  className={`px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition-colors cursor-pointer ${
+                  className={`shrink-0 px-3.5 py-2 text-[10px] uppercase tracking-[0.18em] transition-colors cursor-pointer sm:px-4 sm:text-[11px] sm:tracking-[0.2em] ${
                     active
                       ? "bg-nile text-ivory"
                       : "bg-transparent text-muted hover:text-nile"
@@ -330,16 +330,17 @@ export function ExpandableItinerary({
               dates, hotel suites, and Nile vessel.
             </p>
           </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
+          <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
             <Button
               type="button"
               onClick={handleDownloadDossier}
               variant="outline"
+              className="w-full sm:w-auto"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               Download Full Itinerary
             </Button>
-            <Button href={ROUTES.CONTACT} variant="gold">
+            <Button href={ROUTES.CONTACT} variant="gold" className="w-full sm:w-auto">
               Book Now
             </Button>
           </div>
