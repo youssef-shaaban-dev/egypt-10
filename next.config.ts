@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   images: {
     qualities: [75, 85],
+    unoptimized: true,
   },
   experimental: {
     agentFeedback: true,
