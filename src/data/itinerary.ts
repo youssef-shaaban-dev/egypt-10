@@ -20,8 +20,8 @@ export const SIGNATURE_ITINERARY: readonly ItineraryDay[] = [
     meals: "Welcome Dinner",
     privateAccessNote: "Dedicated airport host from aircraft gate to private vehicle.",
     image: {
-      src: "/images/giza-cairo.webp",
-      alt: "The Great Pyramids of Giza emerging from golden dawn mist",
+      src: "/images/hero-poster.webp",
+      alt: "The Great Pyramids of Giza glowing in golden sunset light",
     },
   },
   {
@@ -44,8 +44,8 @@ export const SIGNATURE_ITINERARY: readonly ItineraryDay[] = [
     privateAccessNote:
       "Optional after-hours private opening of the Great Pyramid or Sphinx enclosure upon advance request.",
     image: {
-      src: "/images/giza-cairo.webp",
-      alt: "Limestone pyramids under soft ivory morning light in Giza",
+      src: "/images/sphinx-giza.webp",
+      alt: "The Great Sphinx and Great Pyramid of Giza in calm morning light",
     },
   },
   {
