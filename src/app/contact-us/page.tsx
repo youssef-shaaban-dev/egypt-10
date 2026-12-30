@@ -25,8 +25,8 @@ export default function ContactPage() {
       <section className="bg-ivory py-16 lg:py-24">
         <Container>
           <div className="grid items-start gap-12 lg:grid-cols-12">
-            {/* Luxury Obsidian Concierge Card */}
-            <aside className="relative border border-gold/35 bg-[#121110] p-8 text-ivory shadow-[0_24px_56px_-26px_rgba(18,17,16,0.45)] sm:p-10 lg:col-span-5">
+            {/* Luxury Royal Navy Concierge Card */}
+            <aside className="relative border border-gold/40 bg-[#06142A] p-8 text-ivory shadow-[0_24px_56px_-26px_rgba(6,20,42,0.45)] sm:p-10 lg:col-span-5">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-2.5 border border-gold/20"

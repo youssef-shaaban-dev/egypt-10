@@ -92,8 +92,8 @@ export default function OurStoryPage() {
         </Container>
       </section>
 
-      {/* Guiding Values on Warm Obsidian Charcoal */}
-      <section className="border-b border-gold/30 bg-[#121110] py-18 text-ivory lg:py-22">
+      {/* Guiding Values on Royal Midnight Navy */}
+      <section className="border-b border-gold/30 bg-[#06142A] py-18 text-ivory lg:py-22">
         <Container>
           <SectionHeading
             kicker="Our Ethos"
@@ -105,7 +105,7 @@ export default function OurStoryPage() {
             {STORY_CONTENT.values.map((val) => (
               <div
                 key={val.index}
-                className="relative border border-gold/30 bg-[#1A1816] p-8 transition-colors duration-300 hover:border-gold"
+                className="relative border border-gold/35 bg-[#0C1F3B] p-8 transition-colors duration-300 hover:border-gold-soft"
               >
                 <span className="text-gold-foil font-serif text-3xl italic">
                   {val.index}

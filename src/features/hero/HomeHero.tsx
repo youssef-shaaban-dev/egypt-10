@@ -22,7 +22,7 @@ export function HomeHero() {
   return (
     <section
       aria-label="Egypt in 10 Signature Journey"
-      className="relative flex min-h-[540px] flex-col justify-between overflow-hidden bg-[#06142A] text-white sm:min-h-[600px] lg:min-h-[640px]"
+      className="relative flex min-h-[460px] flex-col justify-between overflow-hidden border-b border-gold/35 bg-[#06142A] text-white sm:min-h-[500px] lg:h-[540px]"
     >
       {/* Full-Bleed Exact-Match Golden Sunset Pyramids Backdrop */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -46,7 +46,7 @@ export function HomeHero() {
       <div className="h-20 shrink-0 lg:h-24" aria-hidden="true" />
 
       {/* Right-Aligned Headline & Framed CTA (exact mockup placement) */}
-      <Container className="relative z-10 my-auto py-10 lg:py-14">
+      <Container className="relative z-10 my-auto py-6 lg:py-8">
         <div className="flex justify-center lg:justify-end">
           <div className="w-full max-w-xl text-center lg:w-auto lg:min-w-[520px] lg:max-w-2xl lg:text-left">
             <h1 className="font-serif text-5xl font-medium leading-[1.03] tracking-[-0.01em] text-white drop-shadow-[0_3px_18px_rgba(6,20,42,0.55)] sm:text-6xl lg:text-[4.25rem]">
@@ -81,23 +81,23 @@ export function HomeHero() {
         </div>
       </Container>
 
-      {/* Bottom Midnight Navy Quick-Stats Bar */}
-      <div className="relative z-10 border-t border-gold/40 bg-[#06142A]/90 backdrop-blur-xs">
-        <Container className="py-3.5 sm:py-4">
-          <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-center divide-x divide-gold/35">
+      {/* Floating Quick-Stats directly over the lower edge of the photo (no solid blue bar) */}
+      <div className="relative z-10 bg-gradient-to-t from-[#06142A]/65 via-[#06142A]/25 to-transparent pt-6 pb-4 sm:pb-5">
+        <Container>
+          <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-center divide-x divide-gold-soft/35 border-t border-gold-soft/30 pt-3.5">
             {HERO_STATS.map((stat) => {
               const Icon = stat.icon;
               return (
                 <div
                   key={stat.label}
-                  className="flex items-center gap-2.5 px-4 py-1 sm:px-9"
+                  className="flex items-center gap-2.5 px-4 py-0.5 sm:px-9"
                 >
                   <Icon
-                    className="h-4 w-4 shrink-0 text-[#E3BE6F] sm:h-5 sm:w-5"
+                    className="h-4 w-4 shrink-0 text-[#E3BE6F] drop-shadow-[0_1px_6px_rgba(6,20,42,0.65)] sm:h-5 sm:w-5"
                     strokeWidth={1.6}
                     aria-hidden="true"
                   />
-                  <span className="font-serif text-base font-normal tracking-wide text-[#F8F3E8] sm:text-lg">
+                  <span className="font-serif text-base font-normal tracking-wide text-white drop-shadow-[0_1px_8px_rgba(6,20,42,0.7)] sm:text-lg">
                     {stat.label}
                   </span>
                 </div>

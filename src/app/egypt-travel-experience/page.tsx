@@ -23,8 +23,8 @@ export default function ExperiencePage() {
         kicker={EXPERIENCE_CONTENT.hero.kicker}
         title={EXPERIENCE_CONTENT.hero.title}
         lead={EXPERIENCE_CONTENT.hero.lead}
-        imageSrc="/images/nile-cruise.webp"
-        imageAlt="Sun-drenched luxury Nile sailing at golden hour"
+        imageSrc="/images/nile-terrace.webp"
+        imageAlt="Luxury five-star Nile cruise teak lounge terrace overlooking the Nile"
       />
 
       <section className="border-b border-gold/25 bg-ivory py-18 lg:py-24">
@@ -90,8 +90,8 @@ export default function ExperiencePage() {
       {/* Interactive Cadence of Light Showcase */}
       <NileRhythmSection />
 
-      {/* Concierge Standards Band (Warm Obsidian matching Home & Footer) */}
-      <section className="border-b border-gold/30 bg-[#121110] py-18 text-ivory lg:py-22">
+      {/* Concierge Standards Band (Royal Midnight Navy matching Home & Footer) */}
+      <section className="border-b border-gold/30 bg-[#06142A] py-18 text-ivory lg:py-22">
         <Container>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
@@ -107,7 +107,7 @@ export default function ExperiencePage() {
             {EXPERIENCE_CONTENT.conciergeStandards.map((item, idx) => (
               <div
                 key={item.title}
-                className="border border-gold/30 bg-[#1A1816] p-8 transition-colors duration-300 hover:border-gold"
+                className="border border-gold/35 bg-[#0C1F3B] p-8 transition-colors duration-300 hover:border-gold-soft"
               >
                 <span className="text-gold-foil font-serif text-2xl italic">
                   0{idx + 1}

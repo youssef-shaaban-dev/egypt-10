@@ -9,6 +9,16 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
+const PHOTO_HERO_ROUTES = new Set<string>([
+  ROUTES.HOME,
+  ROUTES.OUR_STORY,
+  ROUTES.THE_JOURNEY,
+  ROUTES.THE_EXPERIENCE,
+  ROUTES.TRAVEL_GUIDE,
+  ROUTES.BLOG,
+  ROUTES.CONTACT,
+]);
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -16,8 +26,8 @@ export function SiteHeader() {
   const [openMenuPath, setOpenMenuPath] = useState<string | null>(null);
 
   const mobileOpen = openMenuPath === pathname;
-  const isHome = pathname === ROUTES.HOME;
-  const transparentMode = isHome && !scrolled && !mobileOpen;
+  const hasDarkHero = PHOTO_HERO_ROUTES.has(pathname);
+  const transparentMode = hasDarkHero && !scrolled && !mobileOpen;
 
   useEffect(() => {
     const onScroll = () => {
@@ -53,7 +63,7 @@ export function SiteHeader() {
           mobileOpen
             ? "bg-transparent text-ivory"
             : transparentMode
-              ? "bg-gradient-to-b from-[#121110]/70 via-[#121110]/25 to-transparent text-ivory"
+              ? "bg-gradient-to-b from-[#06142A]/75 via-[#06142A]/30 to-transparent text-ivory"
               : "border-b border-gold/25 bg-ivory/95 text-nile backdrop-blur-md"
         }`}
       >
@@ -86,7 +96,9 @@ export function SiteHeader() {
                     href={item.href}
                     className={`relative py-1 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors ${
                       active
-                        ? "text-gold"
+                        ? transparentMode
+                          ? "text-gold-soft"
+                          : "text-gold"
                         : transparentMode
                           ? "text-ivory/90 hover:text-gold-soft"
                           : "text-nile/85 hover:text-gold-deep"
@@ -95,7 +107,9 @@ export function SiteHeader() {
                     {item.label}
                     {active && (
                       <span
-                        className="absolute inset-x-0 -bottom-0.5 h-px bg-gold"
+                        className={`absolute inset-x-0 -bottom-0.5 h-px ${
+                          transparentMode ? "bg-gold-soft" : "bg-gold"
+                        }`}
                         aria-hidden="true"
                       />
                     )}
@@ -165,7 +179,7 @@ export function SiteHeader() {
       {/* Luxury Full-Screen Animated Mobile Menu Overlay */}
       <div
         aria-hidden={!mobileOpen}
-        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#121110]/98 text-ivory backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#06142A]/98 text-ivory backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
           mobileOpen
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-4 opacity-0"

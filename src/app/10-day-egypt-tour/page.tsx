@@ -86,7 +86,7 @@ export default function TenDayTourPage() {
               </ul>
             </div>
 
-            <div className="relative border border-gold/40 bg-[#121110] p-8 text-ivory shadow-[0_22px_50px_-24px_rgba(18,17,16,0.45)] sm:p-10">
+            <div className="relative border border-gold/40 bg-[#06142A] p-8 text-ivory shadow-[0_22px_50px_-24px_rgba(6,20,42,0.45)] sm:p-10">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-2 border border-gold/20"

@@ -18,8 +18,8 @@ export default function BlogPage() {
         kicker="The Journal"
         title="Field Notes From the Nile Valley"
         lead="Reflections from our resident Egyptologists and journey directors on architectural light, river sailing, and contemporary Egyptian hospitality."
-        imageSrc="/images/private-dining.webp"
-        imageAlt="Twilight sandstone reflections along the Nile"
+        imageSrc="/images/cairo-arrival.webp"
+        imageAlt="Historic Cairo skyline and minarets illuminated in warm afternoon sun"
       />
 
       <section className="border-b border-gold/25 bg-ivory py-20 lg:py-28">
