@@ -86,16 +86,20 @@ const RIVER_PATH_D =
   "M 112 276 C 122 246, 78 232, 86 204 C 94 176, 144 156, 132 126 C 120 96, 98 76, 106 46";
 
 /**
- * Photo-Scoped Interactive Nile Route Showcase (matching wellnessdahabiya.com UX):
- * - Wheel scrolling ONLY cycles slides while the cursor is inside the photo stage
- *   (releases page scroll naturally at the first/last stop; never traps the page!).
- * - Smooth GSAP vertical slide + crossfade transitions for both photography & typography.
- * - Supports Up/Down arrows, vertical mouse/touch swipe drag, and clickable Nile map stops.
+ * Buttery-Smooth Vertical Filmstrip Nile Showcase:
+ * - True continuous vertical GSAP track (`expo.out` 1.05s) with subtle inner image depth scale.
+ * - Real-time pointer drag follow (with gentle rubber-band resistance at boundaries).
+ * - Photo-scoped wheel scrolling (only intercepts while cursor is inside the photo panel).
+ * - Synchronized Nile river SVG path & clickable stops.
  */
 export function NileCruiseBand() {
   const photoStageRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
   const copyRef = useRef<HTMLDivElement | null>(null);
+
   const dragStartYRef = useRef<number | null>(null);
+  const dragOffsetPxRef = useRef<number>(0);
+  const isDraggingRef = useRef<boolean>(false);
   const wheelLockUntilRef = useRef<number>(0);
   const directionRef = useRef<1 | -1>(1);
 
@@ -103,20 +107,75 @@ export function NileCruiseBand() {
   const totalStops = NILE_STOPS.length;
   const activeStop = NILE_STOPS[activeIndex] ?? NILE_STOPS[0];
 
+  const animateTrackToIndex = useCallback((index: number, immediate = false) => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const targetYPercent = -(index * 100);
+
+    if (immediate || prefersReducedMotion) {
+      gsap.set(track, { yPercent: targetYPercent, y: 0 });
+      return;
+    }
+
+    gsap.killTweensOf(track);
+    gsap.to(track, {
+      yPercent: targetYPercent,
+      y: 0,
+      duration: 1.05,
+      ease: "expo.out",
+      overwrite: "auto",
+    });
+
+    // Subtle cinematic inner zoom-settle on the newly revealed photograph
+    const slides = track.querySelectorAll<HTMLElement>("[data-slide-img]");
+    slides.forEach((imgEl, i) => {
+      gsap.killTweensOf(imgEl);
+      if (i === index) {
+        gsap.fromTo(
+          imgEl,
+          { scale: 1.09 },
+          {
+            scale: 1,
+            duration: 1.25,
+            ease: "expo.out",
+            overwrite: "auto",
+          }
+        );
+      } else {
+        gsap.to(imgEl, {
+          scale: 1.06,
+          duration: 0.9,
+          ease: "power2.out",
+          overwrite: "auto",
+        });
+      }
+    });
+  }, []);
+
   const goToStop = useCallback(
     (nextIndex: number) => {
       setActiveIndex((prev) => {
         const clamped = Math.max(0, Math.min(totalStops - 1, nextIndex));
-        if (clamped === prev) return prev;
+        if (clamped === prev) {
+          animateTrackToIndex(prev);
+          return prev;
+        }
         directionRef.current = clamped > prev ? 1 : -1;
         return clamped;
       });
     },
-    [totalStops]
+    [totalStops, animateTrackToIndex]
   );
 
-  // Silky GSAP directional transition whenever the active stop changes
+  // Drive silky GSAP track + typography transition when activeIndex updates
   useEffect(() => {
+    animateTrackToIndex(activeIndex);
+
     const copyEl = copyRef.current;
     if (!copyEl) return;
 
@@ -129,36 +188,33 @@ export function NileCruiseBand() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         copyEl.querySelectorAll("[data-stop-anim]"),
-        { opacity: 0, y: dir * 20 },
+        { opacity: 0, y: dir * 18 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.65,
+          duration: 0.8,
           stagger: 0.06,
-          ease: "power3.out",
+          ease: "expo.out",
           clearProps: "transform,opacity",
         }
       );
     }, copyEl);
 
     return () => ctx.revert();
-  }, [activeIndex]);
+  }, [activeIndex, animateTrackToIndex]);
 
-  // Scoped wheel handler ONLY when cursor is inside the photo panel
+  // Scoped wheel listener ONLY inside the photo stage
   useEffect(() => {
     const el = photoStageRef.current;
     if (!el) return;
 
     const onWheel = (e: WheelEvent) => {
-      // Ignore tiny trackpad jitter
-      if (Math.abs(e.deltaY) < 12) return;
+      if (Math.abs(e.deltaY) < 10) return;
 
       const scrollingDown = e.deltaY > 0;
       const canAdvance = scrollingDown && activeIndex < totalStops - 1;
       const canRewind = !scrollingDown && activeIndex > 0;
 
-      // Only intercept wheel when there is another slide in the scroll direction;
-      // at boundaries, let normal page scroll continue smoothly!
       if (!canAdvance && !canRewind) return;
 
       e.preventDefault();
@@ -166,34 +222,63 @@ export function NileCruiseBand() {
 
       const now = performance.now();
       if (now < wheelLockUntilRef.current) return;
-      wheelLockUntilRef.current = now + 520;
+      wheelLockUntilRef.current = now + 680;
 
-      if (scrollingDown) {
-        goToStop(activeIndex + 1);
-      } else {
-        goToStop(activeIndex - 1);
-      }
+      goToStop(scrollingDown ? activeIndex + 1 : activeIndex - 1);
     };
 
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
   }, [activeIndex, totalStops, goToStop]);
 
-  // Vertical pointer drag / swipe on the photo panel
+  // Live pointer drag follow with smooth rubber-band resistance
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+    isDraggingRef.current = true;
     dragStartYRef.current = e.clientY;
+    dragOffsetPxRef.current = 0;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    if (trackRef.current) {
+      gsap.killTweensOf(trackRef.current);
+    }
   };
 
-  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (dragStartYRef.current === null) return;
-    const deltaY = dragStartYRef.current - e.clientY;
-    dragStartYRef.current = null;
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (
+      !isDraggingRef.current ||
+      dragStartYRef.current === null ||
+      !trackRef.current
+    ) {
+      return;
+    }
 
-    if (Math.abs(deltaY) < 34) return;
-    if (deltaY > 0) {
+    let delta = e.clientY - dragStartYRef.current;
+
+    // Gentle rubber-band damping at first & last stops
+    const atTopEdge = activeIndex === 0 && delta > 0;
+    const atBottomEdge = activeIndex === totalStops - 1 && delta < 0;
+    if (atTopEdge || atBottomEdge) {
+      delta *= 0.25;
+    }
+
+    dragOffsetPxRef.current = delta;
+    gsap.set(trackRef.current, { y: delta });
+  };
+
+  const finishDrag = () => {
+    if (!isDraggingRef.current) return;
+    isDraggingRef.current = false;
+    const delta = dragOffsetPxRef.current;
+    dragStartYRef.current = null;
+    dragOffsetPxRef.current = 0;
+
+    if (delta < -48 && activeIndex < totalStops - 1) {
       goToStop(activeIndex + 1);
-    } else {
+    } else if (delta > 48 && activeIndex > 0) {
       goToStop(activeIndex - 1);
+    } else {
+      // Smooth elastic snap back to current slide
+      animateTrackToIndex(activeIndex);
     }
   };
 
@@ -210,40 +295,42 @@ export function NileCruiseBand() {
       <Container>
         {/* Unified Split Editorial Frame */}
         <div className="grid overflow-hidden border border-gold/35 bg-alabaster shadow-[0_24px_60px_-28px_rgba(6,20,42,0.28)] lg:grid-cols-12">
-          {/* LEFT: Photo-Scoped Wheel + Vertical Swipe Stage (7 cols) */}
+          {/* LEFT: Continuous GSAP Vertical Filmstrip Photo Stage (7 cols) */}
           <div
             ref={photoStageRef}
             data-lenis-prevent
             onPointerDown={handlePointerDown}
-            onPointerUp={handlePointerUp}
-            className="relative flex min-h-[460px] select-none flex-col justify-end overflow-hidden bg-nile touch-pan-y cursor-grab active:cursor-grabbing sm:min-h-[540px] lg:col-span-7 lg:min-h-[600px]"
+            onPointerMove={handlePointerMove}
+            onPointerUp={finishDrag}
+            onPointerCancel={finishDrag}
+            className="relative flex min-h-[460px] select-none flex-col justify-end overflow-hidden bg-nile touch-none cursor-grab active:cursor-grabbing sm:min-h-[540px] lg:col-span-7 lg:min-h-[600px]"
           >
-            {/* Silky Vertical-Slide + Crossfade Stacked Photography */}
-            {NILE_STOPS.map((stop, idx) => {
-              const isActive = idx === activeIndex;
-              const isAbove = idx < activeIndex;
-              return (
+            {/* Smooth Vertical Filmstrip Track */}
+            <div
+              ref={trackRef}
+              className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
+            >
+              {NILE_STOPS.map((stop, idx) => (
                 <div
                   key={stop.id}
-                  aria-hidden={!isActive}
-                  className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isActive
-                      ? "z-10 translate-y-0 scale-100 opacity-100"
-                      : isAbove
-                        ? "z-0 -translate-y-6 scale-105 opacity-0"
-                        : "z-0 translate-y-6 scale-105 opacity-0"
-                  }`}
+                  style={{ top: `${idx * 100}%` }}
+                  className="absolute inset-x-0 h-full w-full overflow-hidden"
                 >
-                  <Image
-                    src={stop.image}
-                    alt={stop.alt}
-                    fill
-                    sizes="(min-width: 1024px) 58vw, 100vw"
-                    className="object-cover object-center"
-                  />
+                  <div
+                    data-slide-img
+                    className="relative h-full w-full will-change-transform"
+                  >
+                    <Image
+                      src={stop.image}
+                      alt={stop.alt}
+                      fill
+                      sizes="(min-width: 1024px) 58vw, 100vw"
+                      className="object-cover object-center"
+                    />
+                  </div>
                 </div>
-              );
-            })}
+              ))}
+            </div>
 
             {/* Restrained Bottom Editorial Gradient for Crisp White Typography */}
             <div
@@ -339,7 +426,6 @@ export function NileCruiseBand() {
                 role="img"
                 aria-label="Interactive Nile route map from Aswan to Luxor"
               >
-                {/* Soft Parchment Map Ribbon */}
                 <path
                   d="M 54 22 Q 110 34 166 22 L 154 298 Q 110 306 66 298 Z"
                   fill="#F2EDE3"
@@ -348,7 +434,6 @@ export function NileCruiseBand() {
                   strokeWidth="1"
                 />
 
-                {/* Base Inactive Nile Path */}
                 <path
                   d={RIVER_PATH_D}
                   fill="none"
@@ -358,7 +443,6 @@ export function NileCruiseBand() {
                   strokeLinecap="round"
                 />
 
-                {/* Animated Active Gold Nile Path */}
                 <path
                   d={RIVER_PATH_D}
                   fill="none"
@@ -370,11 +454,10 @@ export function NileCruiseBand() {
                   strokeDashoffset={1 - riverFill}
                   style={{
                     transition:
-                      "stroke-dashoffset 650ms cubic-bezier(0.22, 1, 0.36, 1)",
+                      "stroke-dashoffset 850ms cubic-bezier(0.16, 1, 0.3, 1)",
                   }}
                 />
 
-                {/* Clickable River Stop Nodes */}
                 {NILE_STOPS.map((stop, idx) => {
                   const isCurrent = idx === activeIndex;
                   const isVisited = idx <= activeIndex;
