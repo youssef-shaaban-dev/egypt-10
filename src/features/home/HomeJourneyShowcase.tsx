@@ -2,34 +2,17 @@
 
 import { useState } from "react";
 import { JourneyTimeline } from "@/features/home/JourneyTimeline";
-import {
-  ExpandableItinerary,
-  type RegionFilter,
-} from "@/features/home/ExpandableItinerary";
+import { ExpandableItinerary } from "@/features/home/ExpandableItinerary";
 
 export function HomeJourneyShowcase() {
-  const [regionFilter, setRegionFilter] = useState<RegionFilter>("All");
-  const [openIds, setOpenIds] = useState<Set<string>>(
-    () => new Set(["day-01"])
-  );
-
-  const handleSelectDay = (dayId: string) => {
-    setRegionFilter("All");
-    setOpenIds((prev) => {
-      const next = new Set(prev);
-      next.add(dayId);
-      return next;
-    });
-  };
+  const [activeDayId, setActiveDayId] = useState<string>("day-01");
 
   return (
     <>
-      <JourneyTimeline onSelectDay={handleSelectDay} />
+      <JourneyTimeline onSelectDay={setActiveDayId} />
       <ExpandableItinerary
-        regionFilter={regionFilter}
-        onRegionFilterChange={setRegionFilter}
-        openIds={openIds}
-        onOpenIdsChange={setOpenIds}
+        activeDayId={activeDayId}
+        onSelectDay={setActiveDayId}
       />
     </>
   );
