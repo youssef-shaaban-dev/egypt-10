@@ -231,7 +231,7 @@ export function ContactInquiryForm() {
         <p className="text-xs font-light text-muted">
           Discreet handling guaranteed. Response within 24 hours.
         </p>
-        <Button type="submit" variant="nile" size="lg">
+        <Button type="submit" variant="gold" size="lg" className="w-full sm:w-auto">
           Request Private Proposal
         </Button>
       </div>

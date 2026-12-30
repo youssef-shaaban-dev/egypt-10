@@ -28,19 +28,18 @@ export default function TenDayTourPage() {
       />
 
       {/* Quick Stats Band */}
-      <section className="border-b border-gold/25 bg-alabaster py-10">
+      <section className="border-b border-gold/25 bg-alabaster py-8">
         <Container>
-          <div className="grid gap-8 sm:grid-cols-3">
+          <div className="grid grid-cols-3 divide-x divide-gold/25 text-center">
             {SITE_CONFIG.quickStats.map((stat) => (
-              <div
-                key={stat.label}
-                className="border-l border-gold/40 pl-5"
-              >
-                <p className="font-serif text-3xl font-light text-nile sm:text-4xl">
+              <div key={stat.label} className="px-2 sm:px-6">
+                <p className="font-serif text-2xl font-light text-nile sm:text-4xl">
                   {stat.value}{" "}
-                  <span className="text-xl italic text-gold">{stat.unit}</span>
+                  <span className="text-gold-foil-dark text-base italic sm:text-2xl">
+                    {stat.unit}
+                  </span>
                 </p>
-                <p className="mt-1 text-xs uppercase tracking-[0.2em] text-muted">
+                <p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-muted sm:text-[11px] sm:tracking-[0.22em]">
                   {stat.label}
                 </p>
               </div>
@@ -49,21 +48,26 @@ export default function TenDayTourPage() {
         </Container>
       </section>
 
-      {/* Interactive Timeline + Expandable Day-by-Day Itinerary */}
+      {/* Interactive 3D Slider + Compact Master-Detail 10-Day Itinerary */}
       <HomeJourneyShowcase />
 
       {/* Inclusions & Bespoke Enhancements */}
-      <section className="border-b border-gold/25 bg-sand/50 py-24 lg:py-28">
+      <section className="border-b border-gold/25 bg-sand/50 py-18 lg:py-24">
         <Container>
           <SectionHeading
             kicker="What Is Included"
             title="Seamless From Tarmac to Riverbank"
             lead="Every essential element of your 10-day journey is transparently orchestrated by our Cairo and Luxor studio."
+            align="center"
           />
 
-          <div className="mt-14 grid gap-8 lg:grid-cols-2">
-            <div className="border border-gold/30 bg-alabaster p-8 sm:p-10">
-              <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-gold">
+          <div className="mt-12 grid gap-8 lg:grid-cols-2">
+            <div className="relative border border-gold/35 bg-alabaster p-8 shadow-[0_18px_46px_-26px_rgba(6,20,42,0.18)] sm:p-10">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-2 border border-gold/15"
+              />
+              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold">
                 Standard Private Inclusions
               </p>
               <ul className="mt-6 space-y-4">
@@ -82,8 +86,12 @@ export default function TenDayTourPage() {
               </ul>
             </div>
 
-            <div className="border border-gold/30 bg-nile p-8 text-ivory sm:p-10">
-              <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-gold-soft">
+            <div className="relative border border-gold/40 bg-[#121110] p-8 text-ivory shadow-[0_22px_50px_-24px_rgba(18,17,16,0.45)] sm:p-10">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-2 border border-gold/20"
+              />
+              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-soft">
                 Bespoke Enhancements
               </p>
               <ul className="mt-6 space-y-4">
@@ -100,8 +108,12 @@ export default function TenDayTourPage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-8 border-t border-gold/25 pt-6">
-                <Button href={ROUTES.CONTACT} variant="gold">
+              <div className="relative z-10 mt-8 border-t border-gold/25 pt-6">
+                <Button
+                  href={ROUTES.CONTACT}
+                  variant="gold"
+                  className="w-full sm:w-auto"
+                >
                   Customize Your 10-Day Proposal
                 </Button>
               </div>

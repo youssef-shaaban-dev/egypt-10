@@ -23,21 +23,22 @@ export default function OurStoryPage() {
         kicker={STORY_CONTENT.hero.kicker}
         title={STORY_CONTENT.hero.title}
         lead={STORY_CONTENT.hero.lead}
-        imageSrc="/images/aswan-philae.webp"
-        imageAlt="Philae Temple on Agilkia Island in late afternoon light"
+        imageSrc="/images/hero-poster.webp"
+        imageAlt="The Great Pyramids of Giza illuminated in golden-hour light"
       />
 
-      <section className="border-b border-gold/25 bg-ivory py-24 lg:py-32">
+      {/* Editorial Narrative + Overlapping Gallery Diptych */}
+      <section className="border-b border-gold/25 bg-ivory py-18 lg:py-24">
         <Container>
-          <div className="grid items-start gap-16 lg:grid-cols-12">
-            <div className="space-y-14 lg:col-span-7">
+          <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+            <div className="space-y-10 lg:col-span-6">
               {STORY_CONTENT.narrative.map((chapter) => (
                 <MotionReveal key={chapter.title}>
                   <SectionHeading
                     kicker={chapter.kicker}
                     title={chapter.title}
                   />
-                  <div className="mt-6 space-y-5 text-[15px] font-light leading-relaxed text-ink/85">
+                  <div className="mt-5 space-y-4 text-[15px] font-light leading-relaxed text-ink/85">
                     {chapter.paragraphs.map((p, idx) => (
                       <p key={idx}>{p}</p>
                     ))}
@@ -46,48 +47,73 @@ export default function OurStoryPage() {
               ))}
             </div>
 
-            <MotionReveal delay={0.1} className="lg:col-span-5">
-              <div className="border border-gold/30 bg-alabaster p-3">
-                <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+            <MotionReveal delay={0.08} className="relative lg:col-span-6 lg:pl-6">
+              <figure className="relative ml-auto w-[88%] max-w-[420px] border border-gold/35 bg-alabaster p-2.5 shadow-[0_24px_56px_-26px_rgba(6,20,42,0.22)] sm:w-full">
+                <div className="relative aspect-[4/4.8] overflow-hidden bg-sand">
                   <Image
-                    src="/images/luxor-temple.webp"
-                    alt="Morning sunlight across monumental sandstone columns in Luxor"
+                    src="/images/sphinx-giza.webp"
+                    alt="The Great Sphinx and Great Pyramid of Giza in golden light"
                     fill
-                    sizes="(min-width: 1024px) 38vw, 100vw"
+                    sizes="(min-width: 1024px) 38vw, 90vw"
+                    className="object-cover"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-3 border border-ivory/25"
+                  />
+                </div>
+                <figcaption className="mt-2.5 flex items-center justify-between px-1 text-[11px] font-light text-muted">
+                  <span>Quiet stillness across five millennia.</span>
+                  <span className="text-[9px] font-medium uppercase tracking-[0.22em] text-gold">
+                    Cairo &amp; Giza
+                  </span>
+                </figcaption>
+              </figure>
+
+              <figure className="relative z-10 -mt-14 w-[74%] max-w-[300px] border border-gold/40 bg-ivory p-2 shadow-[0_24px_50px_-20px_rgba(6,20,42,0.28)] sm:-mt-20 lg:absolute lg:bottom-6 lg:left-0 lg:mt-0 lg:w-[58%]">
+                <div className="relative aspect-[16/10] overflow-hidden bg-sand">
+                  <Image
+                    src="/images/aswan-philae.webp"
+                    alt="Philae Temple on Agilkia Island in Aswan"
+                    fill
+                    sizes="(min-width: 1024px) 24vw, 75vw"
                     className="object-cover"
                   />
                 </div>
-                <p className="mt-3 px-1 text-xs font-light text-muted">
-                  Quiet morning stillness at Karnak — our guiding benchmark for
-                  every private departure.
-                </p>
-              </div>
+                <figcaption className="mt-2 flex items-center justify-between px-1 text-[10px] font-light text-muted">
+                  <span>Philae Island Sanctuary</span>
+                  <span className="uppercase tracking-[0.2em] text-gold">
+                    Aswan
+                  </span>
+                </figcaption>
+              </figure>
             </MotionReveal>
           </div>
         </Container>
       </section>
 
-      {/* Guiding Values */}
-      <section className="border-b border-gold/25 bg-sand/55 py-24">
+      {/* Guiding Values on Warm Obsidian Charcoal */}
+      <section className="border-b border-gold/30 bg-[#121110] py-18 text-ivory lg:py-22">
         <Container>
           <SectionHeading
             kicker="Our Ethos"
             title="Three Quiet Commitments"
             align="center"
+            tone="light"
           />
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
             {STORY_CONTENT.values.map((val) => (
               <div
                 key={val.index}
-                className="border border-gold/30 bg-alabaster p-8"
+                className="relative border border-gold/30 bg-[#1A1816] p-8 transition-colors duration-300 hover:border-gold"
               >
-                <span className="font-serif text-2xl italic text-gold">
+                <span className="text-gold-foil font-serif text-3xl italic">
                   {val.index}
                 </span>
-                <h3 className="mt-4 font-serif text-2xl font-normal text-nile">
+                <h3 className="mt-4 font-serif text-2xl font-light text-ivory">
                   {val.title}
                 </h3>
-                <p className="mt-3 text-sm font-light leading-relaxed text-muted">
+                <p className="mt-3 text-sm font-light leading-relaxed text-ivory/75">
                   {val.description}
                 </p>
               </div>
@@ -96,25 +122,32 @@ export default function OurStoryPage() {
         </Container>
       </section>
 
-      {/* Leadership Team */}
-      <section className="border-b border-gold/25 bg-ivory py-24">
+      {/* Leadership Team + Guest Testimonial */}
+      <section className="border-b border-gold/25 bg-ivory py-18 lg:py-24">
         <Container>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
               kicker="Cairo & Luxor Studio"
               title="The People Behind Your Journey"
             />
-            <Button href={ROUTES.THE_JOURNEY} variant="outline">
-              View the 10-Day Journey
+            <Button href={ROUTES.THE_JOURNEY} variant="outline" size="sm">
+              View the 10-Day Journey →
             </Button>
           </div>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {HOME_CONTENT.teamTrust.members.map((member) => (
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {HOME_CONTENT.teamTrust.members.map((member, idx) => (
               <div
                 key={member.id}
-                className="border border-gold/25 bg-alabaster p-8"
+                className="relative border border-gold/30 bg-alabaster p-8 shadow-[0_16px_40px_-24px_rgba(6,20,42,0.16)]"
               >
-                <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-gold">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-4 right-6 font-serif text-5xl font-light text-gold/10"
+                >
+                  0{idx + 1}
+                </span>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
                   {member.role}
                 </p>
                 <h3 className="mt-2 font-serif text-2xl font-normal text-nile">
@@ -123,12 +156,28 @@ export default function OurStoryPage() {
                 <p className="mt-1 text-xs font-light text-muted">
                   {member.credentials}
                 </p>
-                <p className="mt-4 text-sm font-light leading-relaxed text-ink/85">
+                <div className="my-4 h-px w-10 bg-gold/45" aria-hidden="true" />
+                <p className="text-sm font-light leading-relaxed text-ink/85">
                   {member.bio}
                 </p>
               </div>
             ))}
           </div>
+
+          {/* Guest Testimonial */}
+          <blockquote className="mt-12 border border-gold/35 bg-sand/55 p-8 text-center sm:p-12">
+            <p className="mx-auto max-w-3xl font-serif text-2xl font-light italic leading-relaxed text-nile sm:text-3xl">
+              “{HOME_CONTENT.teamTrust.testimonial.quote}”
+            </p>
+            <footer className="mt-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
+                {HOME_CONTENT.teamTrust.testimonial.author}
+              </p>
+              <p className="mt-1 text-xs font-light text-muted">
+                {HOME_CONTENT.teamTrust.testimonial.origin}
+              </p>
+            </footer>
+          </blockquote>
         </Container>
       </section>
 

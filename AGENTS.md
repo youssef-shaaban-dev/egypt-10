@@ -1,3 +1,36 @@
+# Egypt in 10 — Agent & Engineering Guide
+
+## Project Overview
+**Egypt in 10** is a luxury editorial travel web application showcasing signature 10-day private Egypt journeys (Cairo, Giza, Saqqara, Aswan, Abu Simbel, 3-night Nile sailing, Kom Ombo, Edfu, and Luxor).
+
+- **Stack**: Next.js 16 (App Router + Turbopack + `cacheComponents: true`), React 19, TypeScript (strict), Tailwind CSS v4, GSAP + ScrollTrigger, Lenis smooth scrolling, Lucide icons.
+- **Package Manager**: `pnpm` (`pnpm dev`, `pnpm build`, `pnpm lint`, `pnpm exec tsc --noEmit`).
+
+## Architecture & Conventions
+- **Centralized Routes**: Always import paths from `src/config/routes.ts` (`ROUTES`) — never hardcode route strings.
+- **CMS-Ready Data Layer**: Keep all copy, itineraries, FAQs, guides, blog articles, and policies in `src/data/*` typed by `src/types/cms.ts` so UI components remain decoupled from future WordPress/Headless CMS integration.
+- **Feature-Based Structure**:
+  - `src/app/` — App Router pages matching the exact 10-route sitemap.
+  - `src/components/layout/` — `SiteHeader`, `SiteFooter`, `SmoothScrollProvider`, `PageTransition`.
+  - `src/components/ui/` — Reusable primitives (`BrandLogo`, `Button`, `Container`, `PageHero`, `SectionHeading`, `MotionReveal`, `PolicyDocument`, `ScrollToTopButton`, `NileWaveDivider`).
+  - `src/features/` — Domain sections (`hero/`, `home/`, `guide/`, `blog/`, `contact/`).
+  - `public/brand/` — Transparent logo exports (`WebP` primary + `PNG` fallback in light/dark tones, plus `SVG` logo & favicon).
+  - `public/images/` — Optimized `.webp` editorial photography.
+
+## Design System & Motion Rules
+- **Palette** (`src/app/globals.css`):
+  - Surfaces: Warm Ivory `#FBF7EE`, Sandstone `#F3ECE0`, Alabaster `#FEFCF7`.
+  - Brand Ink & Dark Surfaces: Royal Midnight Navy `#06142A`, Warm Obsidian `#121110`.
+  - Primary Gold: Royal Antique Gold `#92601A` (`--gold`), Deep Bronze `#7A4E12` (`--gold-deep`), Champagne `#E3BE6F` (`--gold-soft`), plus `.text-gold-foil`, `.text-gold-foil-dark`, and `.bg-gold-foil` (white text + gold border).
+- **Typography**: `Cormorant Garamond` (`--font-cormorant`) for serif headings + `Plus Jakarta Sans` (`--font-jakarta`) for editorial body copy.
+- **Performance & Next.js 16 Rules**:
+  - With `cacheComponents: true`, never read non-deterministic runtime values like `new Date()` in statically prerendered Server Components.
+  - In Tailwind CSS v4, do not use v3 `!utility` prefix syntax (use standard specificity or trailing `!`).
+  - Keep all GSAP animations lightweight (`transform`/`opacity`/`clip-path`), clean up inside `gsap.context()`, respect `prefers-reduced-motion`, and never leave mobile sections hidden at `opacity: 0`.
+  - Always verify changes with `pnpm exec tsc --noEmit`, `pnpm lint`, and `pnpm build`.
+
+---
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
