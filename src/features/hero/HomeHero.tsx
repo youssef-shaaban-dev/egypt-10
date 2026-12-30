@@ -136,7 +136,7 @@ export function HomeHero() {
             className="font-serif text-[2.85rem] font-light leading-[1.03] tracking-[-0.015em] text-ivory sm:text-6xl lg:text-[5.5rem]"
           >
             {HOME_CONTENT.hero.headlineLine1}{" "}
-            <span className="block italic text-gold-soft">
+            <span className="text-gold-foil block italic font-normal pb-1">
               {HOME_CONTENT.hero.headlineLine2}
             </span>
           </h1>

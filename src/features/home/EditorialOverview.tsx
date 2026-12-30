@@ -76,7 +76,7 @@ export function EditorialOverview() {
 
             <h2 className="font-serif text-3xl font-light leading-[1.08] tracking-[-0.015em] text-nile sm:text-4xl lg:text-[2.85rem]">
               One Remarkable Journey.
-              <span className="mt-1 block italic text-gold-deep">
+              <span className="text-gold-foil-dark mt-1 block italic font-normal pb-1">
                 Ten Unforgettable Days.
               </span>
             </h2>

@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  /* Extracted & refined directly from the Egypt in 10 brand mark */
-  --surface-ivory: #faf8f4;
-  --surface-sand: #f2ede3;
-  --surface-alabaster: #fdfcf9;
+  /* Warm Royal Alabaster & Sandstone Surfaces */
+  --surface-ivory: #fbf7ee;
+  --surface-sand: #f3ece0;
+  --surface-alabaster: #fefcf7;
 
-  /* Secondary Royal Midnight Navy */
+  /* Deep Royal Navy & Charcoal Inks */
   --nile-deep: #06142a;
   --nile-slate: #0f2342;
   --ink-primary: #141c28;
-  --ink-muted: #5f5a52;
+  --ink-muted: #5d564c;
 
-  /* Primary Luxury Antique Gold */
-  --gold: #ad7d42;
-  --gold-deep: #9b6d35;
-  --gold-soft: #d9b57a;
-  --hairline-gold: rgba(173, 125, 66, 0.34);
+  /* Royal Pharaonic Gold System (anchored to #92601A) */
+  --gold: #92601a;
+  --gold-deep: #7a4e12;
+  --gold-soft: #e3be6f;
+  --hairline-gold: rgba(146, 96, 26, 0.34);
   --hairline-ink: rgba(6, 20, 42, 0.14);
 }
 
@@ -52,8 +52,27 @@ body {
 }
 
 ::selection {
-  background-color: rgba(173, 125, 66, 0.26);
+  background-color: rgba(198, 148, 56, 0.28);
   color: var(--nile-deep);
+}
+
+/* Luxury Metallic Gold Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3ece0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e5c16b 0%, #b8842a 55%, #8f6219 100%);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f3d689 0%, #c69438 100%);
 }
 
 /* Subtle gold hairline utilities */
@@ -65,12 +84,57 @@ body {
   border-color: var(--hairline-ink);
 }
 
-/* Subtle gold gradient text utility for quiet accents */
+/* Luminous Metallic Gold Foil Text (for dark surfaces & hero display headings) */
 .text-gold-foil {
-  background: linear-gradient(135deg, #d9b57a 0%, #ad7d42 52%, #9b6d35 100%);
+  background: linear-gradient(
+    135deg,
+    #fae29c 0%,
+    #e2b453 36%,
+    #be892c 68%,
+    #f6da8a 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Rich Burnished Gold Foil Text (high contrast on light ivory surfaces) */
+.text-gold-foil-dark {
+  background: linear-gradient(
+    135deg,
+    #7a4e12 0%,
+    #92601a 45%,
+    #b67e2b 75%,
+    #7a4e12 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Deep Royal Metallic Gold Foil Button Surface (crisp white text & gold border always) */
+.bg-gold-foil {
+  background: linear-gradient(
+    135deg,
+    #7a4e12 0%,
+    #92601a 42%,
+    #b8822e 68%,
+    #845514 100%
+  );
+  color: #ffffff !important;
+  border-color: #c8963e !important;
+}
+
+.bg-gold-foil:hover {
+  background: linear-gradient(
+    135deg,
+    #8a5916 0%,
+    #a46d20 45%,
+    #c98f36 72%,
+    #92601a 100%
+  );
+  color: #ffffff !important;
+  border-color: #e3be6f !important;
 }
 
 /* Lenis smooth scroll baseline */

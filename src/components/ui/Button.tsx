@@ -8,13 +8,13 @@ const BASE_CLASSES =
   "inline-flex items-center justify-center gap-2.5 font-sans text-xs uppercase tracking-[0.2em] font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
 
 const VARIANT_CLASSES: Record<Variant, string> = {
-  nile: "bg-nile text-ivory hover:bg-nile-slate border border-nile",
-  gold: "bg-gold text-ivory hover:bg-gold-deep border border-gold hover:border-gold-deep",
+  nile: "bg-nile text-ivory hover:bg-nile-slate border border-gold/60",
+  gold: "bg-gold-foil text-ivory font-medium border border-[#c8963e] shadow-[0_10px_28px_-10px_rgba(146,96,26,0.6)] hover:shadow-[0_14px_32px_-8px_rgba(146,96,26,0.75)]",
   outline:
-    "bg-transparent text-nile border border-gold/55 hover:border-gold hover:bg-gold hover:text-ivory",
+    "bg-transparent text-nile border border-gold hover:border-[#c8963e] hover:bg-gold-foil hover:text-ivory",
   "outline-light":
-    "bg-transparent text-ivory border border-ivory/45 hover:border-gold hover:bg-gold hover:text-ivory",
-  ghost: "bg-transparent text-nile hover:text-gold-deep border border-transparent",
+    "bg-transparent text-ivory border border-gold-soft/75 hover:border-[#e3be6f] hover:bg-gold-foil hover:text-ivory",
+  ghost: "bg-transparent text-nile hover:text-gold border border-transparent",
 };
 
 const SIZE_CLASSES: Record<Size, string> = {

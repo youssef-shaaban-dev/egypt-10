@@ -31,7 +31,7 @@ export function TeamTrustBlock() {
               {teamTrust.lead}
             </p>
             <div className="mt-7 flex flex-wrap gap-4">
-              <Button href={ROUTES.CONTACT} variant="nile" size="sm">
+              <Button href={ROUTES.CONTACT} variant="gold" size="sm">
                 Start Planning Your Trip
               </Button>
               <Button href={ROUTES.OUR_STORY} variant="outline" size="sm">
