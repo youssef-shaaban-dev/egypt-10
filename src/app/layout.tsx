@@ -41,16 +41,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
     title: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`,
     description: SITE_CONFIG.description,
     images: [
       {
-        url: "/images/hero-poster.webp",
-        width: 1600,
-        height: 900,
-        alt: "Egypt in 10 — Private luxury dahabiya sailing the Nile at golden hour",
+        url: "/brand/og-share.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Egypt in 10 — The Signature Journey Through Egypt",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`,
+    description: SITE_CONFIG.description,
+    images: ["/brand/og-share.jpg"],
   },
 };
 

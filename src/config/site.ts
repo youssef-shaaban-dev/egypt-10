@@ -3,7 +3,11 @@ export const SITE_CONFIG = {
   tagline: "Signature 10-Day Private Egypt Journeys",
   description:
     "Curated 10-day private luxury journeys across Cairo, Giza, Saqqara, Aswan, Abu Simbel, a 3-night Nile sailing, Kom Ombo, Edfu, and Luxor—led by resident Egyptologists.",
-  url: "https://egyptin10.com",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://egypt-in-10.vercel.app"),
   contact: {
     email: "concierge@egyptin10.com",
     phone: "+20 2 2736 4810",
