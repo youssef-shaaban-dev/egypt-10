@@ -9,13 +9,6 @@ import { SITE_CONFIG } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
-const ROUTE_HIGHLIGHTS = [
-  { name: "CAIRO & GIZA", tag: "Pyramids, Saqqara & GEM" },
-  { name: "ASWAN & ABU SIMBEL", tag: "Philae & Nubian Heritage" },
-  { name: "UPPER NILE CRUISE", tag: "3 Nights · Kom Ombo & Edfu" },
-  { name: "LUXOR", tag: "Valley of the Kings & Karnak" },
-] as const;
-
 const TRUST_BADGES = [
   "PRIVATE EGYPT JOURNEYS",
   "SENIOR EGYPTOLOGISTS",
@@ -29,49 +22,26 @@ const TRUST_BADGES = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-gold/40 bg-[#06142A] text-white/85">
-      <Container className="pt-11 pb-7 lg:pt-13 lg:pb-8">
+      <Container className="pt-10 pb-6 lg:pt-11 lg:pb-7">
         {/* Top 3-Column Architectural Grid */}
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* LEFT (Desktop) / BOTTOM (Mobile): Explore + The 10-Day Route */}
-          <div className="order-3 space-y-6 lg:order-1 lg:col-span-4">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-soft">
-                Explore
-              </p>
-              <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 lg:block lg:space-y-1.5">
-                {FOOTER_DISCOVER_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="text-[11px] font-light uppercase tracking-[0.18em] text-white/80 transition-colors hover:text-gold-soft"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-soft">
-                The 10-Day Route
-              </p>
-              <ul className="mt-3 space-y-1.5 text-[11px]">
-                {ROUTE_HIGHLIGHTS.map((stop) => (
-                  <li
-                    key={stop.name}
-                    className="flex flex-wrap items-baseline justify-between gap-2 border-b border-gold/15 pb-1.5 last:border-b-0"
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          {/* LEFT (Desktop) / BOTTOM (Mobile): Explore Navigation */}
+          <div className="order-3 lg:order-1 lg:col-span-4">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-soft">
+              Explore
+            </p>
+            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 lg:block lg:space-y-1.5">
+              {FOOTER_DISCOVER_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-[11px] font-light uppercase tracking-[0.18em] text-white/80 transition-colors hover:text-gold-soft"
                   >
-                    <span className="font-normal tracking-[0.14em] text-white/90">
-                      {stop.name}
-                    </span>
-                    <span className="font-light text-gold-soft/85">
-                      {stop.tag}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* CENTER: Bracketed Concierge Card + Social Circles */}
