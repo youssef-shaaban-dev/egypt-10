@@ -4,6 +4,7 @@ import { SITE_CONFIG } from "@/config/site";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
 import "./globals.css";
 
@@ -68,7 +69,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-screen flex flex-col bg-ivory text-ink font-sans">
         <SmoothScrollProvider>
           <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1">
+            <PageTransition>{children}</PageTransition>
+          </main>
           <SiteFooter />
           <ScrollToTopButton />
         </SmoothScrollProvider>
