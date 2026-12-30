@@ -404,11 +404,10 @@ export function JourneyTimeline({ onSelectDay }: JourneyTimelineProps) {
                   type="button"
                   onClick={() => scrollToDayIndex(idx)}
                   aria-label={`Jump to ${day.dayCode}`}
-                  className={`group relative flex flex-col items-center px-1.5 py-1 transition-colors duration-300 cursor-pointer ${
-                    isCurrent
-                      ? "text-gold-deep"
-                      : "text-muted/70 hover:text-nile"
-                  }`}
+                  className={`group relative flex flex-col items-center px-1.5 py-1 transition-colors duration-300 cursor-pointer ${isCurrent
+                    ? "text-gold-deep"
+                    : "text-muted/70 hover:text-nile"
+                    }`}
                 >
                   <span
                     className={`font-serif text-xs tracking-wider transition-all duration-300 sm:text-sm ${
@@ -420,11 +419,10 @@ export function JourneyTimeline({ onSelectDay }: JourneyTimelineProps) {
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <span
-                    className={`mt-1 h-[1.5px] transition-all duration-300 ${
-                      isCurrent
-                        ? "w-4 bg-gold"
-                        : "w-1.5 bg-gold/25 group-hover:w-3 group-hover:bg-gold/60"
-                    }`}
+                    className={`mt-1 h-[1.5px] transition-all duration-300 ${isCurrent
+                      ? "w-4 bg-gold"
+                      : "w-1.5 bg-gold/25 group-hover:w-3 group-hover:bg-gold/60"
+                      }`}
                     aria-hidden="true"
                   />
                 </button>
