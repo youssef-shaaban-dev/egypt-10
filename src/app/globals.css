@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Extracted & refined directly from the Egypt in 10 brand mark */
+  --surface-ivory: #faf8f4;
+  --surface-sand: #f2ede3;
+  --surface-alabaster: #fdfcf9;
+
+  /* Secondary Royal Midnight Navy */
+  --nile-deep: #06142a;
+  --nile-slate: #0f2342;
+  --ink-primary: #141c28;
+  --ink-muted: #5f5a52;
+
+  /* Primary Luxury Antique Gold */
+  --gold: #ad7d42;
+  --gold-deep: #9b6d35;
+  --gold-soft: #d9b57a;
+  --hairline-gold: rgba(173, 125, 66, 0.34);
+  --hairline-ink: rgba(6, 20, 42, 0.14);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--surface-ivory);
+  --color-sand: var(--surface-sand);
+  --color-alabaster: var(--surface-alabaster);
+  --color-nile: var(--nile-deep);
+  --color-nile-slate: var(--nile-slate);
+  --color-ink: var(--ink-primary);
+  --color-muted: var(--ink-muted);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--surface-ivory);
+  color: var(--ink-primary);
+  scroll-behavior: auto; /* Controlled by Lenis when motion is permitted */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--surface-ivory);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgba(173, 125, 66, 0.26);
+  color: var(--nile-deep);
+}
+
+/* Subtle gold hairline utilities */
+.hairline-gold {
+  border-color: var(--hairline-gold);
+}
+
+.hairline-ink {
+  border-color: var(--hairline-ink);
+}
+
+/* Subtle gold gradient text utility for quiet accents */
+.text-gold-foil {
+  background: linear-gradient(135deg, #d9b57a 0%, #ad7d42 52%, #9b6d35 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Lenis smooth scroll baseline */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -1,0 +1,231 @@
+import Link from "next/link";
+import { MessageCircle } from "lucide-react";
+import {
+  FOOTER_DISCOVER_LINKS,
+  FOOTER_POLICY_LINKS,
+  ROUTES,
+} from "@/config/routes";
+import { SITE_CONFIG } from "@/config/site";
+import { Container } from "@/components/ui/Container";
+import { BrandLogo } from "@/components/ui/BrandLogo";
+
+const ROUTE_HIGHLIGHTS = [
+  { name: "CAIRO & GIZA", tag: "Pyramids, Saqqara & GEM" },
+  { name: "ASWAN & ABU SIMBEL", tag: "Philae & Nubian Heritage" },
+  { name: "UPPER NILE SAILING", tag: "3 Nights · Kom Ombo & Edfu" },
+  { name: "LUXOR", tag: "Valley of the Kings & Karnak" },
+] as const;
+
+const TRUST_BADGES = [
+  "PRIVATE EGYPT JOURNEYS",
+  "SENIOR EGYPTOLOGISTS",
+  "24/7 CAIRO CONCIERGE",
+] as const;
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-gold/30 bg-[#121110] text-ivory/85">
+      <Container className="pt-12 pb-7 lg:pt-14 lg:pb-8">
+        {/* Top 3-Column Architectural Grid */}
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* LEFT: Explore Navigation + Signature Route Stops */}
+          <div className="space-y-6 lg:col-span-4">
+            <div>
+              <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-gold-soft">
+                Explore
+              </p>
+              <ul className="mt-3 space-y-1.5">
+                {FOOTER_DISCOVER_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="text-[11px] font-light uppercase tracking-[0.18em] text-ivory/80 transition-colors hover:text-gold-soft"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-gold-soft">
+                The 10-Day Route
+              </p>
+              <ul className="mt-3 space-y-1.5 text-[11px]">
+                {ROUTE_HIGHLIGHTS.map((stop) => (
+                  <li
+                    key={stop.name}
+                    className="flex flex-wrap items-baseline justify-between gap-2 border-b border-gold/10 pb-1.5 last:border-b-0"
+                  >
+                    <span className="font-normal tracking-[0.14em] text-ivory/90">
+                      {stop.name}
+                    </span>
+                    <span className="font-light text-gold-soft/80">
+                      {stop.tag}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* CENTER: Bracketed Concierge Contact Card + Social Circles */}
+          <div className="flex flex-col items-center justify-center lg:col-span-4 lg:pt-1">
+            <div className="relative w-full max-w-sm px-7 py-6 text-center">
+              {/* Architectural Left Bracket */}
+              <span
+                className="pointer-events-none absolute inset-y-0 left-0 w-4 border-y border-l border-gold/45"
+                aria-hidden="true"
+              />
+              {/* Architectural Right Bracket */}
+              <span
+                className="pointer-events-none absolute inset-y-0 right-0 w-4 border-y border-r border-gold/45"
+                aria-hidden="true"
+              />
+
+              <p className="font-serif text-base font-light tracking-wide text-ivory/85">
+                Have questions? Contact us!
+              </p>
+
+              <a
+                href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, "")}`}
+                className="mt-3 block font-sans text-2xl font-light tracking-[0.06em] text-ivory transition-colors hover:text-gold-soft sm:text-[1.75rem]"
+              >
+                {SITE_CONFIG.contact.phone}
+              </a>
+
+              <a
+                href={`mailto:${SITE_CONFIG.contact.email}`}
+                className="mt-3 block text-xs font-light tracking-[0.08em] text-ivory/70 transition-colors hover:text-gold-soft"
+              >
+                {SITE_CONFIG.contact.email}
+              </a>
+            </div>
+
+            {/* Social Media Circles */}
+            <div className="mt-5 flex items-center gap-3">
+              <a
+                href={ROUTES.CONTACT}
+                aria-label="Egypt in 10 Facebook"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/35 text-ivory/80 transition-colors hover:border-gold hover:bg-gold hover:text-ivory"
+              >
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+              </a>
+              <a
+                href={ROUTES.CONTACT}
+                aria-label="Egypt in 10 Instagram"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/35 text-ivory/80 transition-colors hover:border-gold hover:bg-gold hover:text-ivory"
+              >
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
+              <a
+                href={`https://wa.me/${SITE_CONFIG.contact.whatsapp.replace(/[^0-9]/g, "")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Egypt in 10 WhatsApp Concierge"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/35 text-ivory/80 transition-colors hover:border-gold hover:bg-gold hover:text-ivory"
+              >
+                <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
+              </a>
+            </div>
+          </div>
+
+          {/* RIGHT: Brand Logo + Editorial Statement + Cairo Office Address */}
+          <div className="flex flex-col items-start lg:col-span-4 lg:items-end lg:text-right">
+            <Link
+              href={ROUTES.HOME}
+              className="inline-flex items-center focus-visible:outline-none"
+              aria-label={`${SITE_CONFIG.name} — Home`}
+            >
+              <BrandLogo
+                tone="light"
+                className="h-12 w-auto sm:h-14 lg:h-15"
+              />
+            </Link>
+
+            <p className="mt-5 text-[10px] font-medium uppercase tracking-[0.26em] text-gold-soft">
+              The Signature Journey Through Egypt
+            </p>
+
+            <p className="mt-2.5 max-w-sm text-xs font-light leading-relaxed text-ivory/70">
+              Private, scholar-led 10-day journeys across Cairo, Giza, Saqqara,
+              Aswan, Abu Simbel, three serene nights on the Nile, and the
+              monumental temples of Luxor.
+            </p>
+
+            <div className="mt-5">
+              <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-gold-soft">
+                Office Address
+              </p>
+              <p className="mt-1.5 text-xs font-light leading-relaxed text-ivory/75">
+                {SITE_CONFIG.contact.cairoOffice}
+              </p>
+              <p className="mt-0.5 text-xs font-light text-ivory/60">
+                {SITE_CONFIG.contact.luxorOffice}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Middle Trust Credentials & Journey Signature Row */}
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-y border-gold/20 py-4 lg:flex-row lg:items-center">
+          <div className="flex flex-wrap gap-2.5">
+            {TRUST_BADGES.map((badge) => (
+              <span
+                key={badge}
+                className="border border-gold/25 bg-[#1B1917] px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-ivory/80"
+              >
+                {badge}
+              </span>
+            ))}
+          </div>
+
+          <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-gold-soft">
+            10 Days · 9 Nights · 3 Nights on the Nile
+          </p>
+        </div>
+
+        {/* Bottom Copyright & Legal Policy Links */}
+        <div className="mt-5 flex flex-col items-start justify-between gap-4 text-[11px] text-ivory/55 sm:flex-row sm:items-center">
+          <p>© 2026 {SITE_CONFIG.name}. All rights reserved.</p>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 uppercase tracking-[0.18em]">
+            {FOOTER_POLICY_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="transition-colors hover:text-gold-soft"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </footer>
+  );
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 180" fill="none" role="img" aria-label="Egypt in 10 — The Signature Journey Through Egypt">
+  <defs>
+    <linearGradient id="egyptGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D8BC83"/>
+      <stop offset="50%" stop-color="#B5945B"/>
+      <stop offset="100%" stop-color="#7D5E2C"/>
+    </linearGradient>
+    <linearGradient id="obeliskFace" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8A6934"/>
+      <stop offset="52%" stop-color="#C8A86C"/>
+      <stop offset="100%" stop-color="#E4CC99"/>
+    </linearGradient>
+    <linearGradient id="sunGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8C984"/>
+      <stop offset="100%" stop-color="#B88E49"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Primary Wordmark -->
+  <text x="12" y="104" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="400" letter-spacing="-1.5" fill="#101D29">Egypt</text>
+  <text x="275" y="79" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="400" fill="#101D29">in</text>
+  <line x1="276" y1="88" x2="306" y2="88" stroke="url(#egyptGold)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Flowing Nile Gold Ribbon -->
+  <path d="M98 138 C154 134, 178 106, 224 114 C272 122, 304 140, 366 124" stroke="url(#egyptGold)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Obelisk ("1") -->
+  <g transform="translate(316, 14)">
+    <polygon points="15,0 24,18 6,18" fill="url(#obeliskFace)"/>
+    <polygon points="6,18 24,18 27,104 3,104" fill="url(#obeliskFace)"/>
+    <rect x="0" y="104" width="30" height="4" rx="1" fill="#9E7B42"/>
+    <rect x="-4" y="108" width="38" height="4.5" rx="1" fill="#7D5E2C"/>
+    <!-- Subtle carved hieroglyph motif -->
+    <circle cx="15" cy="30" r="2.6" stroke="#6E5023" stroke-width="1.4" fill="none"/>
+    <line x1="15" y1="33" x2="15" y2="41" stroke="#6E5023" stroke-width="1.4"/>
+    <line x1="11.5" y1="36" x2="18.5" y2="36" stroke="#6E5023" stroke-width="1.4"/>
+    <line x1="10" y1="48" x2="20" y2="48" stroke="#6E5023" stroke-width="1.3"/>
+    <path d="M11 60 Q15 54 19 60 Q15 64 11 60 Z" stroke="#6E5023" stroke-width="1.2" fill="none"/>
+    <path d="M10 74 Q12.5 71 15 74 T20 74" stroke="#6E5023" stroke-width="1.2" fill="none"/>
+    <path d="M10 82 Q12.5 79 15 82 T20 82" stroke="#6E5023" stroke-width="1.2" fill="none"/>
+    <path d="M10 90 Q12.5 87 15 90 T20 90" stroke="#6E5023" stroke-width="1.2" fill="none"/>
+  </g>
+
+  <!-- Sun, Pyramids & Nile Medallion ("0") -->
+  <g transform="translate(358, 20)">
+    <ellipse cx="44" cy="52" rx="40" ry="48" stroke="url(#egyptGold)" stroke-width="4.5" fill="none"/>
+    <circle cx="32" cy="44" r="13" fill="url(#sunGold)"/>
+    <!-- Pyramids -->
+    <polygon points="44,70 60,48 76,70" fill="#8A6630"/>
+    <polygon points="60,48 76,70 64,70" fill="#5E421B"/>
+    <polygon points="34,70 46,56 58,70" fill="#A88246"/>
+    <!-- Winding Nile -->
+    <path d="M12 77 C28 73, 56 76, 62 82 C66 86, 42 91, 24 94" stroke="#7A5A28" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M30 72 C42 74, 52 75, 68 74" stroke="#B5945B" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- Tagline -->
+  <text x="230" y="166" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="18.5" letter-spacing="0.8" fill="#2C2A26">The Signature Journey Through Egypt</text>
+</svg>
