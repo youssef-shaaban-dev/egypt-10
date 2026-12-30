@@ -37,14 +37,14 @@ export const HOME_CONTENT = {
     pullQuoteAttribution: "Dr. Karim El-Sayed, Lead Egyptologist",
     images: {
       primary: {
-        src: "/images/giza-cairo.webp",
-        alt: "The Three Great Pyramids of Giza in serene morning light",
-        caption: "The Giza Plateau at first light, before the crowds arrive.",
+        src: "/images/sphinx-giza.webp",
+        alt: "The Great Sphinx and Great Pyramid of Giza in calm golden morning light",
+        caption: "Giza Plateau at first light, before the crowds arrive.",
       },
       secondary: {
         src: "/images/luxor-temple.webp",
         alt: "Sunbeams illuminating monumental carved columns at Karnak Temple",
-        caption: "Karnak’s Hypostyle Hall in quiet golden morning hour.",
+        caption: "Karnak’s Hypostyle Hall in quiet golden hour.",
       },
     },
   },
