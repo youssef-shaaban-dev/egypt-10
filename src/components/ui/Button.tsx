@@ -11,9 +11,9 @@ const VARIANT_CLASSES: Record<Variant, string> = {
   nile: "bg-nile text-ivory hover:bg-nile-slate border border-gold/60",
   gold: "bg-gold-foil text-ivory font-medium border border-[#c8963e] shadow-[0_10px_28px_-10px_rgba(146,96,26,0.6)] hover:shadow-[0_14px_32px_-8px_rgba(146,96,26,0.75)]",
   outline:
-    "bg-transparent text-nile border border-gold hover:border-[#c8963e] hover:bg-gold-foil hover:text-ivory",
+    "bg-transparent text-nile border border-gold hover:border-gold-deep hover:bg-gold hover:text-white",
   "outline-light":
-    "bg-transparent text-ivory border border-gold-soft/75 hover:border-[#e3be6f] hover:bg-gold-foil hover:text-ivory",
+    "bg-transparent text-ivory border border-gold-soft/75 hover:border-gold hover:bg-gold hover:text-white",
   ghost: "bg-transparent text-nile hover:text-gold border border-transparent",
 };
 
