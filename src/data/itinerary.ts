@@ -20,8 +20,8 @@ export const SIGNATURE_ITINERARY: readonly ItineraryDay[] = [
     meals: "Welcome Dinner",
     privateAccessNote: "Dedicated airport host from aircraft gate to private vehicle.",
     image: {
-      src: "/images/hero-poster.webp",
-      alt: "The Great Pyramids of Giza glowing in golden sunset light",
+      src: "/images/cairo-arrival.webp",
+      alt: "Historic Cairo skyline and minarets glowing in warm afternoon light",
     },
   },
   {
@@ -44,8 +44,8 @@ export const SIGNATURE_ITINERARY: readonly ItineraryDay[] = [
     privateAccessNote:
       "Optional after-hours private opening of the Great Pyramid or Sphinx enclosure upon advance request.",
     image: {
-      src: "/images/sphinx-giza.webp",
-      alt: "The Great Sphinx and Great Pyramid of Giza in calm morning light",
+      src: "/images/giza-pyramids.webp",
+      alt: "The Great Pyramids of Giza in crisp golden desert sunlight",
     },
   },
   {
@@ -66,8 +66,8 @@ export const SIGNATURE_ITINERARY: readonly ItineraryDay[] = [
     stay: "Marriott Mena House or Four Seasons Hotel Cairo at Nile Plaza",
     meals: "Breakfast, Lunch",
     image: {
-      src: "/images/private-dining.webp",
-      alt: "Candlelit quiet luxury dining table overlooking historic sandstone architecture",
+      src: "/images/sphinx-giza.webp",
+      alt: "The Great Sphinx and ancient royal monuments of Cairo",
     },
   },
   {
@@ -155,8 +155,8 @@ export const SIGNATURE_ITINERARY: readonly ItineraryDay[] = [
     stay: "Luxury Nile Dahabiya or Sanctuary Sun Boat",
     meals: "Breakfast, Lunch, Dinner",
     image: {
-      src: "/images/hero-poster.webp",
-      alt: "Traditional white-sailed dahabiya gliding across calm golden Nile waters",
+      src: "/images/nile-terrace.webp",
+      alt: "Luxury Nile cruise teak deck overlooking sunlit riverbanks",
     },
   },
   {
@@ -223,8 +223,8 @@ export const SIGNATURE_ITINERARY: readonly ItineraryDay[] = [
     stay: "Optional extensions to Red Sea, Siwa Oasis, or Alexandria",
     meals: "Breakfast",
     image: {
-      src: "/images/aswan-philae.webp",
-      alt: "Serene Nile river waters glowing softly in late sunlight",
+      src: "/images/departure.webp",
+      alt: "Airplane wing gliding above golden sunset clouds departing Cairo",
     },
   },
 ] as const;
