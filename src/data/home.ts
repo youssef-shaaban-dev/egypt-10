@@ -89,8 +89,8 @@ export const HOME_CONTENT = {
         description:
           "Fast-track immigration meet-and-assist on arrival, private late-model Mercedes vehicles, and coordinated domestic flights throughout Egypt.",
         image: {
-          src: "/images/giza-cairo.webp",
-          alt: "Private luxury transfer and arrival experience in Cairo",
+          src: "/images/hero-poster.webp",
+          alt: "The Great Pyramids of Giza at golden hour — VIP private arrival in Cairo",
         },
       },
       {

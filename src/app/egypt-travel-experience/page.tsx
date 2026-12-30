@@ -32,10 +32,8 @@ export default function ExperiencePage() {
           {EXPERIENCE_CONTENT.chapters.map((chapter, idx) => {
             const reversed = idx % 2 === 1;
             return (
-              <MotionReveal
-                key={chapter.id}
-                className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16"
-              >
+              <div key={chapter.id} id={chapter.id} className="scroll-mt-28">
+                <MotionReveal className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
                 <div
                   className={`lg:col-span-6 ${reversed ? "lg:order-2" : ""}`}
                 >
@@ -73,6 +71,7 @@ export default function ExperiencePage() {
                   </ul>
                 </div>
               </MotionReveal>
+              </div>
             );
           })}
         </Container>
